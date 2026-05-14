@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Khush Patel — Finance & Startup Ecosystems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --dark-gray: #1c1c1c;
+    --mid-gray: #4a4a4a;
+    --slate: #8a8a8a;
+    --light-slate: #b8b8b8;
+    --off-white: #f5f5f3;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --border-dark: rgba(0,0,0,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-number {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 8rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--light-slate);
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--slate);
+    max-width: 520px;
+    margin-top: 2rem;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.6s;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 0.8s;
+  }
+
+  .hero-cta::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--white);
+    transition: width 0.3s;
+  }
+
+  .hero-cta:hover::after { width: 100px; }
+
+  .hero-scroll-indicator {
+    position: absolute;
+    right: 4rem;
+    bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.2s;
+  }
+
+  .hero-scroll-indicator span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--slate), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.4; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--slate);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 4rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--light-slate);
+  }
+
+  /* ── ABOUT ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 0.9rem;
+    color: var(--light-slate);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-box {
+    background: var(--dark-gray);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 219px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-left {
+    padding-right: 3rem;
+  }
+
+  .timeline-date {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-org {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--light-slate);
+    font-style: italic;
+  }
+
+  .timeline-role {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline-company {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--slate);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--light-slate);
+    line-height: 1.9;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--dark-gray);
+    padding: 3.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+  }
+
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--white);
+    transition: width 0.5s ease;
+  }
+
+  .project-card:hover::before { width: 100%; }
+
+  .project-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    line-height: 1;
+  }
+
+  .project-cat {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 1.5rem;
+  }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--light-slate);
+    line-height: 1.9;
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 4rem;
+  }
+
+  .project-card.featured .project-title {
+    font-size: 2.5rem;
+  }
+
+  .project-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--light-slate);
+    line-height: 1.6;
+  }
+
+  .highlight-item::before {
+    content: '—';
+    color: var(--slate);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* ── SKILLS ── */
+  #skills .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+
+  .skills-category {
+    background: var(--dark-gray);
+    padding: 3rem;
+    border: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+  }
+
+  .skills-category.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skills-cat-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .skills-cat-label::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--slate);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skill-item {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--off-white);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-item:last-child { border-bottom: none; }
+
+  .skill-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--slate);
+    flex-shrink: 0;
+  }
+
+  .cert-badge {
+    background: var(--off-black);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.6rem 1rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    display: inline-block;
+    margin-top: 1.5rem;
+  }
+
+  /* ── BEYOND ── */
+  #beyond {
+    background: var(--off-black);
+  }
+
+  .beyond-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .beyond-card {
+    padding: 4rem;
+    border: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+  }
+
+  .beyond-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .beyond-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .beyond-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .beyond-desc {
+    font-size: 0.85rem;
+    color: var(--light-slate);
+    line-height: 1.9;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    padding: 10rem 4rem;
+  }
+
+  .contact-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 2rem;
+  }
+
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .contact-headline em {
+    font-style: italic;
+    color: var(--light-slate);
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .contact-link-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .contact-link-value {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .contact-link:hover .contact-link-value {
+    border-color: var(--white);
+    color: var(--off-white);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--slate);
+    letter-spacing: 0.1em;
+  }
+
+  footer .footer-copy {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--mid-gray);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    section, #hero, #contact { padding: 6rem 2rem; }
+    footer { padding: 2rem; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-item::before { display: none; }
+    .timeline-left { padding-right: 0; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    #projects .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    #skills .skills-layout { grid-template-columns: 1fr; }
+    .beyond-grid { grid-template-columns: 1fr; }
+    .hero-scroll-indicator { display: none; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    #hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .contact-links { gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ── CURSOR ── */
+  @media (pointer: fine) {
+    body { cursor: none; }
+    .custom-cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    .custom-cursor-follower {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">K.P.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#beyond">Beyond</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-number">Portfolio — 2025</div>
+  <h1 class="hero-headline">Khush Patel<br><em>Finance, Operations</em><br>& Startup Ecosystems</h1>
+  <p class="hero-sub">Bridging rigorous financial analysis with the dynamic realities of startup growth — translating data into strategy, complexity into clarity.</p>
+  <a href="#experience" class="hero-cta">Explore Work</a>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Profile</div>
+  <h2 class="section-title">Where Finance Meets<br><em>Startup Thinking</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>A business and finance professional with a sharp focus on the <strong>startup ecosystem</strong> and financial analytics. With hands-on experience in stakeholder coordination, regulatory compliance, and portfolio theory, I operate at the intersection of numbers and strategy.</p>
+      <p>My work spans <strong>i-Hub Gujarat's innovation network</strong>, quantitative financial modeling, and regulatory tax advisory — giving me a panoramic view of how capital, compliance, and creativity intersect.</p>
+      <p>I bring both analytical precision and the operational instinct required to thrive in fast-moving environments. From screening startup applications to modeling portfolio risk, I am driven by a belief that <strong>great finance enables great ideas</strong>.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Domains of Expertise</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">MPT</div>
+        <div class="stat-label">Portfolio Framework</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">SEBI</div>
+        <div class="stat-label">Certified Investor</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">CA</div>
+        <div class="stat-label">Firm Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Experience &<br><em>Timeline</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-date">2024 – Present</div>
+        <div class="timeline-org">Ecosystem Role</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-role">Startup Ecosystem Associate</div>
+        <div class="timeline-company">i-Hub Gujarat — Innovation & Startup Hub</div>
+        <div class="timeline-desc">
+          Led the end-to-end screening and evaluation of startup applications, ensuring rigorous verification against eligibility criteria and programme standards. Managed multi-layered stakeholder coordination between founders, mentors, and institutional partners. Streamlined application verification workflows, reducing processing cycles and improving intake quality across cohort batches.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Startup Screening</span>
+          <span class="tag">Application Verification</span>
+          <span class="tag">Stakeholder Coordination</span>
+          <span class="tag">Ecosystem Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-date">2023 – 2024</div>
+        <div class="timeline-org">Analytical Project</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-role">Financial Analytics — Portfolio Theory</div>
+        <div class="timeline-company">Academic & Independent Research</div>
+        <div class="timeline-desc">
+          Developed a comprehensive financial analytics project applying Modern Portfolio Theory (MPT) to construct and evaluate diversified equity portfolios. Quantified risk-return trade-offs using variance-covariance matrices, Sharpe ratios, and efficient frontier modelling. Integrated concepts of NPV analysis and cost of capital to contextualise portfolio decisions within corporate finance frameworks.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">Modern Portfolio Theory</span>
+          <span class="tag">Risk Management</span>
+          <span class="tag">NPV Analysis</span>
+          <span class="tag">Efficient Frontier</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-date">2022 – 2023</div>
+        <div class="timeline-org">Tax & Compliance</div>
+      </div>
+      <div class="timeline-right">
+        <div class="timeline-role">Finance & Tax Intern</div>
+        <div class="timeline-company">Chartered Accountancy Firm</div>
+        <div class="timeline-desc">
+          Assisted senior CAs in processing PAN–Aadhaar linkages for a volume caseload, ensuring regulatory adherence with CBDT timelines. Supported ITR (Income Tax Return) filings across individual and small-business client segments, preparing documentation, reconciling Form 16 data, and verifying TDS computations. Gained practical fluency in Tally ERP-9 for ledger entries and financial statement preparation.
+        </div>
+        <div class="timeline-tags">
+          <span class="tag">PAN Linkage</span>
+          <span class="tag">ITR Filing</span>
+          <span class="tag">Tally ERP-9</span>
+          <span class="tag">Tax Compliance</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Academic Work</div>
+  <h2 class="section-title">Research &<br><em>Projects</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div>
+        <div class="project-number">01</div>
+        <div class="project-cat">Financial Performance Analysis</div>
+        <h3 class="project-title">Study on Financial Performance of Maruti Suzuki Ltd.</h3>
+        <p class="project-desc">
+          A rigorous academic study examining the financial health and operational performance of Maruti Suzuki India Limited through structured ratio analysis and trend evaluation across multiple fiscal years.
+        </p>
+      </div>
+      <div>
+        <div class="project-highlights">
+          <div class="highlight-item"><strong>Profitability Ratios</strong> — Analysed Gross Profit Margin, Net Profit Margin, Return on Assets (ROA), and Return on Equity (ROE) to assess earnings quality and management efficiency.</div>
+          <div class="highlight-item"><strong>Liquidity Ratios</strong> — Evaluated Current Ratio and Quick Ratio to determine short-term solvency and the company's ability to meet near-term obligations.</div>
+          <div class="highlight-item"><strong>Solvency Ratios</strong> — Examined Debt-to-Equity and Interest Coverage Ratios to gauge long-term financial stability and capital structure.</div>
+          <div class="highlight-item"><strong>Trend Analysis</strong> — Conducted comparative year-over-year analysis to identify cyclical patterns and structural shifts in financial performance.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-cat">Portfolio Construction</div>
+      <h3 class="project-title">MPT-Based Equity Portfolio Optimisation</h3>
+      <p class="project-desc">Applied Harry Markowitz's Modern Portfolio Theory to construct an optimised equity portfolio, balancing expected returns against systematic risk using correlation analysis and the efficient frontier.</p>
+      <div class="timeline-tags" style="margin-top:2rem">
+        <span class="tag">MPT</span>
+        <span class="tag">Sharpe Ratio</span>
+        <span class="tag">Diversification</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-cat">Corporate Finance</div>
+      <h3 class="project-title">Capital Budgeting & Cost of Capital</h3>
+      <p class="project-desc">Explored NPV-based capital budgeting methodologies and WACC computation frameworks, applying theoretical models to real corporate investment scenarios to support strategic financial decision-making.</p>
+      <div class="timeline-tags" style="margin-top:2rem">
+        <span class="tag">NPV</span>
+        <span class="tag">WACC</span>
+        <span class="tag">IRR</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Skills &<br><em>Certifications</em></h2>
+  <div class="skills-layout">
+
+    <div class="skills-category">
+      <div class="skills-cat-label">Technical</div>
+      <ul class="skill-list">
+        <li class="skill-item"><span class="skill-dot"></span>Tally ERP-9</li>
+        <li class="skill-item"><span class="skill-dot"></span>Corporate Finance — NPV & IRR</li>
+        <li class="skill-item"><span class="skill-dot"></span>Cost of Capital (WACC)</li>
+        <li class="skill-item"><span class="skill-dot"></span>Risk Management & Hedging</li>
+        <li class="skill-item"><span class="skill-dot"></span>Modern Portfolio Theory</li>
+        <li class="skill-item"><span class="skill-dot"></span>Financial Ratio Analysis</li>
+        <li class="skill-item"><span class="skill-dot"></span>MS Excel — Financial Modelling</li>
+      </ul>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-cat-label">Regulatory & Compliance</div>
+      <ul class="skill-list">
+        <li class="skill-item"><span class="skill-dot"></span>Income Tax Return (ITR) Filing</li>
+        <li class="skill-item"><span class="skill-dot"></span>PAN–Aadhaar Compliance</li>
+        <li class="skill-item"><span class="skill-dot"></span>TDS Verification</li>
+        <li class="skill-item"><span class="skill-dot"></span>SEBI Investor Certification</li>
+        <li class="skill-item"><span class="skill-dot"></span>Startup Eligibility Screening</li>
+      </ul>
+      <div class="cert-badge">✦ SEBI Certified Investor</div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-cat-label">Professional & Soft Skills</div>
+      <ul class="skill-list">
+        <li class="skill-item"><span class="skill-dot"></span>Professional Communication</li>
+        <li class="skill-item"><span class="skill-dot"></span>Public Speaking</li>
+        <li class="skill-item"><span class="skill-dot"></span>Stakeholder Management</li>
+        <li class="skill-item"><span class="skill-dot"></span>Team Leadership</li>
+        <li class="skill-item"><span class="skill-dot"></span>Analytical Problem Solving</li>
+        <li class="skill-item"><span class="skill-dot"></span>Report Writing</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section id="beyond">
+  <div class="section-label">Extracurriculars</div>
+  <h2 class="section-title">Beyond<br><em>the Desk</em></h2>
+  <div class="beyond-grid">
+    <div class="beyond-card">
+      <span class="beyond-icon">🏸</span>
+      <div class="beyond-title">Badminton</div>
+      <p class="beyond-desc">Competitive achievement in badminton, cultivating the same discipline, precision, and strategic thinking that defines my approach to finance. The sport has sharpened my reflexes and reinforced the importance of anticipating moves — on court and in business.</p>
+    </div>
+    <div class="beyond-card">
+      <span class="beyond-icon">🤼</span>
+      <div class="beyond-title">Kabaddi Captain</div>
+      <p class="beyond-desc">Led the Kabaddi team as captain — a role demanding composure under pressure, split-second decision-making, and the ability to motivate a group toward a collective goal. Leadership forged through sport translates directly into professional environments where coordination and resilience are non-negotiable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-eyebrow">Get in Touch</div>
+  <h2 class="contact-headline">Let's Build<br><em>Something Together</em></h2>
+  <div class="contact-links">
+    <a href="mailto:khushpatel970@gmail.com" class="contact-link">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">khushpatel970@gmail.com</span>
+    </a>
+    <a href="tel:+919909865924" class="contact-link">
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">+91 99098 65924</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Khush Patel — Finance & Startup Ecosystems</span>
+  <span class="footer-copy">© 2025 — All rights reserved</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) {
+      cursor.style.left = mouseX - 4 + 'px';
+      cursor.style.top = mouseY - 4 + 'px';
+    }
+  });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.1;
+    followerY += (mouseY - followerY) * 0.1;
+    if (follower) {
+      follower.style.left = followerX - 16 + 'px';
+      follower.style.top = followerY - 16 + 'px';
+    }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.timeline-item, .project-card, .skills-category, .beyond-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (pageYOffset >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--white)' : 'var(--slate)';
+    });
+  });
+</script>
+</body>
+</html>
